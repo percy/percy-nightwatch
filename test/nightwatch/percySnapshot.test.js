@@ -73,6 +73,24 @@ module.exports = {
       .end();
   },
 
+  'posts snapshots when the CLI version is 2.x': async browser => {
+    await helpers.test('version', '2.0.0');
+    await browser
+      .navigateTo(helpers.testSnapshotURL)
+      .percySnapshot('Snapshot 1');
+
+    const logs = await waitForLogs(entries => entries.includes('Snapshot found: Snapshot 1'));
+
+    expect(utils.percy.version.major).toEqual(2);
+    expect(logs).toEqual(expect.arrayContaining([
+      'Snapshot found: Snapshot 1'
+    ]));
+
+    await browser
+      .assert.ok(true)
+      .end();
+  },
+
   'captures responsive snapshots when responsiveSnapshotCapture is true': async browser => {
     await browser
       .navigateTo(helpers.testSnapshotURL)

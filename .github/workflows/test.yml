@@ -71,3 +71,5 @@ jobs:
           yarn link `echo $PERCY_PACKAGES` >/dev/null 2>&1 || true
           percy --version
       - run: yarn test:coverage
+      # Unit tests stub the CLI; the browser suite runs against a real one
+      - run: yarn test:nightwatch
